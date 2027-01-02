@@ -220,6 +220,7 @@
   "lang_tile_hits": "Tentativas de ligação hoje",
   "lang_tile_hits_note": "Recusadas em sites: {count}",
   "lang_tile_hits_open": "Em sites sem proteção: {count}",
+  "lang_tile_hits_trend": "Em comparação com a média dos últimos 7 dias até à mesma hora",
   "lang_chart_kind": "Gráfico",
   "lang_chart_list": "Lista de bloqueio",
   "lang_chart_hits": "Tentativas de ligação",

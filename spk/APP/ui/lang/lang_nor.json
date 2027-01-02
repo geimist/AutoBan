@@ -220,6 +220,7 @@
   "lang_tile_hits": "Tilkoblingsforsøk i dag",
   "lang_tile_hits_note": "{count} avvist på nettsteder",
   "lang_tile_hits_open": "{count} på ubeskyttede nettsteder",
+  "lang_tile_hits_trend": "Sammenlignet med gjennomsnittet for de siste 7 dagene frem til samme klokkeslett",
   "lang_chart_kind": "Diagram",
   "lang_chart_list": "Blokkeringsliste",
   "lang_chart_hits": "Tilkoblingsforsøk",

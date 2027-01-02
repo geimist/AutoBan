@@ -11,6 +11,7 @@ import (
 	"strconv"
 	"strings"
 	"syscall"
+	"time"
 
 	"autoban/internal/appdb"
 )
@@ -25,6 +26,7 @@ type hitStatus struct {
 	Running   bool           `json:"running"`
 	Web       bool           `json:"web"` // false on SRM: all ports are one sum
 	Days      []appdb.HitDay `json:"days"`
+	Trend     *int           `json:"trend,omitempty"` // today in percent compared with the last days
 }
 
 func (s *server) counterScript() string {
@@ -75,6 +77,14 @@ func (s *server) readHits(db *sql.DB, span int) (hitStatus, error) {
 		live = &h
 	}
 	out.Days, err = appdb.HitDays(db, span, live)
+	if err != nil {
+		return out, err
+	}
+	if out.Enabled {
+		if out.Trend, err = appdb.HitTrend(db, time.Now(), live); err != nil {
+			return out, err
+		}
+	}
 	// Without the protection (SRM) there are no websites to tell apart.
 	out.Web = s.protectionAvailable()
 	if !out.Web {
@@ -83,7 +93,7 @@ func (s *server) readHits(db *sql.DB, span int) (hitStatus, error) {
 			out.Days[i].WebOpen, out.Days[i].WebDenied = 0, 0
 		}
 	}
-	return out, err
+	return out, nil
 }
 
 func (s *server) handleHits(w http.ResponseWriter, r *http.Request) {

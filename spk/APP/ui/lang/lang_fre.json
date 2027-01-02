@@ -220,6 +220,7 @@
   "lang_tile_hits": "Tentatives aujourd'hui",
   "lang_tile_hits_note": "Refusées sur les sites web : {count}",
   "lang_tile_hits_open": "Sur des sites web sans protection : {count}",
+  "lang_tile_hits_trend": "Par rapport à la moyenne des 7 derniers jours jusqu'à la même heure",
   "lang_chart_kind": "Graphique",
   "lang_chart_list": "Liste de blocage",
   "lang_chart_hits": "Tentatives de connexion",

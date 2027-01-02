@@ -570,10 +570,30 @@ function drawProtectTile() {
   drawTile("protect", status.replace(/[.。]$/, ""), note, !p.guard && p.status !== "off" ? "bad" : PROTECT_DOTS[p.status] || "", off);
 }
 
+/* Neutral on purpose: more attempts are neither good nor bad, the addresses are blocked. */
+function drawHitsTrend(trend) {
+  const el = document.getElementById("tile-hits-trend");
+  const tile = document.getElementById("tile-hits");
+  el.hidden = trend === undefined;
+  if (el.hidden) {
+    delete tile.dataset.help;
+    delete tile.dataset.tip;
+    return;
+  }
+  const usual = Math.abs(trend) < 5;
+  const percent = (Math.abs(trend) / 100).toLocaleString(undefined, { style: "percent" });
+  // U+FE0E: no emoji
+  el.textContent = usual ? "→" : (trend > 0 ? "↗" : "↘") + "\uFE0E " + percent;
+  tile.dataset.help = "lang_tile_hits_trend";
+  tile.dataset.tip = t("lang_tile_hits_trend");
+  el.setAttribute("aria-label", (usual ? "±" : trend > 0 ? "+" : "−") + percent + ", " + tile.dataset.tip);
+}
+
 function drawHitsTile() {
   const info = hitsInfo;
   document.getElementById("tile-hits").hidden = !info.available;
   if (!info.available) return;
+  drawHitsTrend(info.enabled ? info.trend : undefined);
   if (!info.enabled) return drawTile("hits", t("lang_hits_status_off").replace(/[.。]$/, ""), "", "", true);
   const today = info.days.find((point) => point.day === dayKey(Date.now() / 1000)) || {};
   const open = today.web_open || 0;

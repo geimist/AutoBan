@@ -220,6 +220,7 @@
   "lang_tile_hits": "今日の接続試行",
   "lang_tile_hits_note": "ウェブサイトで拒否 {count} 件",
   "lang_tile_hits_open": "保護なしのウェブサイト {count} 件",
+  "lang_tile_hits_trend": "過去 7 日間の同じ時刻までの平均との比較",
   "lang_chart_kind": "グラフ",
   "lang_chart_list": "ブロックリスト",
   "lang_chart_hits": "接続試行",

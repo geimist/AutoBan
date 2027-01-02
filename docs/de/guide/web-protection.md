@@ -77,6 +77,8 @@ Docker legt eigene Firewallregeln an. Laut [Docker](https://docs.docker.com/engi
 
 AutoBan kann zählen, wie oft gesperrte Adressen versuchen, sich mit deinem NAS zu verbinden. Das geht auch ohne den Schutz und zeigt dir, ob er sich für dich lohnt. Schalte die Zählung im Reiter **Webseiten-Schutz** unter **Zugriffsversuche gesperrter Adressen** ein. Das Diagramm findest du danach in der **Übersicht**, wenn du dort auf **Zugriffsversuche** umschaltest.
 
+Die Kachel **Zugriffsversuche heute** zeigt außerdem, wie aktiv die Angreifer gerade sind: Der Pfeil vergleicht heute mit dem Durchschnitt der letzten 7 Tage bis zur gleichen Uhrzeit. → bedeutet, dass die Abweichung unter 5 % liegt. Der Pfeil erscheint erst ab 3 Vergleichstagen, nicht vor 3 Uhr morgens und nicht bei sehr wenigen Versuchen.
+
 ![Diagramm der Zugriffsversuche](/img/hits-de.png)
 
 - **Webseiten, abgewiesen:** Der Schutz hat den Zugriff verhindert.

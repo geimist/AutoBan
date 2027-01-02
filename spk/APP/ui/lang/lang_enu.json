@@ -220,6 +220,7 @@
   "lang_tile_hits": "Attempts today",
   "lang_tile_hits_note": "{count} rejected at websites",
   "lang_tile_hits_open": "{count} at unprotected websites",
+  "lang_tile_hits_trend": "Compared with the average of the last 7 days up to the same time of day",
   "lang_chart_kind": "Chart",
   "lang_chart_list": "Block list",
   "lang_chart_hits": "Connection attempts",

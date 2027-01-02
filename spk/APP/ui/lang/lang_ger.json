@@ -220,6 +220,7 @@
   "lang_tile_hits": "Zugriffsversuche heute",
   "lang_tile_hits_note": "{count} bei Webseiten abgewiesen",
   "lang_tile_hits_open": "{count} bei Webseiten ohne Schutz",
+  "lang_tile_hits_trend": "Verglichen mit dem Durchschnitt der letzten 7 Tage bis zur gleichen Uhrzeit",
   "lang_chart_kind": "Diagramm",
   "lang_chart_list": "Blockliste",
   "lang_chart_hits": "Zugriffsversuche",

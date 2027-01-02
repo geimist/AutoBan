@@ -220,6 +220,7 @@
   "lang_tile_hits": "Попытки подключения сегодня",
   "lang_tile_hits_note": "Отклонено на сайтах: {count}",
   "lang_tile_hits_open": "На сайтах без защиты: {count}",
+  "lang_tile_hits_trend": "По сравнению со средним за последние 7 дней к тому же времени суток",
   "lang_chart_kind": "Диаграмма",
   "lang_chart_list": "Список блокировки",
   "lang_chart_hits": "Попытки подключения",

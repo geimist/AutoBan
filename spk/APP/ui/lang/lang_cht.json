@@ -220,6 +220,7 @@
   "lang_tile_hits": "今日連線嘗試",
   "lang_tile_hits_note": "網站已拒絕 {count} 次",
   "lang_tile_hits_open": "未受保護的網站 {count} 次",
+  "lang_tile_hits_trend": "與過去 7 天截至同一時間的平均值相比",
   "lang_chart_kind": "圖表",
   "lang_chart_list": "封鎖清單",
   "lang_chart_hits": "連線嘗試",

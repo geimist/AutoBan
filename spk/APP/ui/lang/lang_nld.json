@@ -220,6 +220,7 @@
   "lang_tile_hits": "Verbindingspogingen vandaag",
   "lang_tile_hits_note": "{count} geweigerd bij websites",
   "lang_tile_hits_open": "{count} bij onbeschermde websites",
+  "lang_tile_hits_trend": "Vergeleken met het gemiddelde van de afgelopen 7 dagen tot hetzelfde tijdstip",
   "lang_chart_kind": "Grafiek",
   "lang_chart_list": "Blokkeerlijst",
   "lang_chart_hits": "Verbindingspogingen",

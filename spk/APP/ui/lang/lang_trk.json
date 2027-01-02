@@ -220,6 +220,7 @@
   "lang_tile_hits": "Bugünkü bağlantı denemeleri",
   "lang_tile_hits_note": "Web sitelerinde reddedilen: {count}",
   "lang_tile_hits_open": "Korumasız web sitelerinde: {count}",
+  "lang_tile_hits_trend": "Son 7 günün aynı saate kadarki ortalamasına göre",
   "lang_chart_kind": "Grafik",
   "lang_chart_list": "Engelleme listesi",
   "lang_chart_hits": "Bağlantı denemeleri",

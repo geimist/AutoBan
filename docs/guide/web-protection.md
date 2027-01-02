@@ -77,6 +77,8 @@ Docker creates its own firewall rules. According to [Docker](https://docs.docker
 
 AutoBan can count how often blocked addresses try to connect to your NAS. This works without the protection too, and shows you whether it is worth it for you. Turn on counting on the **Website protection** tab under **Connection attempts from blocked addresses**. You then find the chart on the **Overview** tab when you switch it to **Connection attempts**.
 
+The **Attempts today** tile also shows how active the attackers are: The arrow compares today with the average of the last 7 days up to the same time of day. → means that the difference is less than 5%. The arrow only appears once there are at least 3 days to compare with, not before 3 a.m. and not with very few attempts.
+
 ![Chart of the connection attempts](/img/hits-en.png)
 
 - **Websites, rejected:** The protection prevented the access.

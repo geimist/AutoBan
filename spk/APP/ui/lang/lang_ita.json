@@ -220,6 +220,7 @@
   "lang_tile_hits": "Tentativi di oggi",
   "lang_tile_hits_note": "Respinti sui siti web: {count}",
   "lang_tile_hits_open": "Su siti web senza protezione: {count}",
+  "lang_tile_hits_trend": "Rispetto alla media degli ultimi 7 giorni fino alla stessa ora",
   "lang_chart_kind": "Grafico",
   "lang_chart_list": "Elenco di blocco",
   "lang_chart_hits": "Tentativi di connessione",

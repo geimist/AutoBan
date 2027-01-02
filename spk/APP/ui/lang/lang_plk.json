@@ -220,6 +220,7 @@
   "lang_tile_hits": "Dzisiejsze próby połączeń",
   "lang_tile_hits_note": "Odrzucone na stronach: {count}",
   "lang_tile_hits_open": "Na stronach bez ochrony: {count}",
+  "lang_tile_hits_trend": "W porównaniu ze średnią z ostatnich 7 dni do tej samej godziny",
   "lang_chart_kind": "Wykres",
   "lang_chart_list": "Lista blokowania",
   "lang_chart_hits": "Próby połączeń",
