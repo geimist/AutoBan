@@ -140,6 +140,7 @@ function openTab(name) {
   window.scrollTo(0, 0);
   drawProtectAlert();
   fitCharts();
+  if (name === "system") updateLog().catch(() => {});
 }
 
 function tabOpen(name) {
@@ -1360,6 +1361,7 @@ async function refreshAfterRun() {
   renderRuns(latestRuns);
   renderBackups(backups.slots);
   drawRunTiles();
+  updateLog().catch(() => {});
   await loadChart();
 }
 
@@ -1433,6 +1435,7 @@ async function refresh(discard) {
   if (telemetry) renderWorks(telemetry);
   loadProtect();
   loadHits();
+  updateLog().catch(() => {});
   await loadChart();
   await refreshStatus();
 }
@@ -1546,7 +1549,7 @@ document.getElementById("news-show").addEventListener("click", () => {
 let logEntries = [];
 let logProblems = false;
 
-function renderLog() {
+function renderLog(toEnd) {
   const log = document.getElementById("log");
   const problems = logEntries.filter((e) => e.level === "WARN" || e.level === "ERROR");
   for (const btn of document.querySelectorAll("#log-filter button")) {
@@ -1555,6 +1558,9 @@ function renderLog() {
     if (only) btn.textContent = t("lang_log_problems").replace("{count}", problems.length);
   }
   const shown = logProblems ? problems : logEntries;
+  // Follow new entries, but stay in place if the user has scrolled up.
+  const top = log.scrollTop;
+  const atEnd = top + log.clientHeight >= log.scrollHeight - 20;
   log.replaceChildren(...shown.map((e) => {
     const line = document.createElement("span");
     line.className = e.level.toLowerCase();
@@ -1562,8 +1568,24 @@ function renderLog() {
     return line;
   }));
   if (!shown.length) log.textContent = t(logEntries.length ? "lang_log_no_problems" : "lang_log_empty");
-  log.scrollTop = log.scrollHeight;
+  log.scrollTop = toEnd || atEnd ? log.scrollHeight : top;
 }
+
+/* Loads the log again if it can be seen. In another tab the scroll position would get lost. */
+async function updateLog() {
+  const log = document.getElementById("log");
+  if (log.offsetParent === null) return;
+  const entries = (await api("log")).entries;
+  if (JSON.stringify(entries) === JSON.stringify(logEntries)) return;
+  logEntries = entries;
+  renderLog();
+}
+
+setInterval(() => {
+  // Not while the user selects text to copy it.
+  const marking = !getSelection().isCollapsed && document.getElementById("log").contains(getSelection().anchorNode);
+  if (!document.hidden && !marking) updateLog().catch(() => {});
+}, 15000);
 
 function setLogVisible(visible) {
   const btn = document.getElementById("showlog");
@@ -1571,7 +1593,7 @@ function setLogVisible(visible) {
   document.getElementById("log-filter").hidden = !visible;
   btn.dataset.i18n = visible ? "lang_buttonloghide" : "lang_buttonlog";
   btn.textContent = t(btn.dataset.i18n);
-  if (visible) renderLog();
+  if (visible) renderLog(true);
 }
 
 document.getElementById("showlog").addEventListener("click", async () => {
@@ -1587,7 +1609,7 @@ document.getElementById("log-filter").addEventListener("click", (e) => {
   const btn = e.target.closest("button");
   if (!btn) return;
   logProblems = btn.dataset.problems === "1";
-  renderLog();
+  renderLog(true);
 });
 
 document.getElementById("clearlog").addEventListener("click", async () => {
