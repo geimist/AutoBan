@@ -44,7 +44,7 @@ The script is based on work by Ruedi61 and AndiHeitzer in the German Synology fo
 
 ## Building the packages
 
-You need Go 1.26.3 or later, [Zig](https://ziglang.org/) and either `rsvg-convert` or ImageMagick.
+You need Go 1.26.3 or later, [Zig](https://ziglang.org/), `xz` and either `rsvg-convert` or ImageMagick.
 
 ```sh
 spk/build_spk.sh <version> --dsm7

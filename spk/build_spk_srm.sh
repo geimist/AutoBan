@@ -3,6 +3,7 @@
 # ./build_spk_srm.sh 1.2.2
 # ./build_spk_srm.sh -v=1.2.2
 # ./build_spk_srm.sh 1.2.2 --beta   sets beta="yes" in the packed INFO, otherwise it is always "no"
+# --xz compresses package.tgz with xz instead of gzip (smaller, not tested on a router yet).
 # DSM 6/7 pakete: build_spk.sh
 
 set -eu
@@ -10,9 +11,11 @@ root=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$root/.." && pwd)
 version=""
 beta=no
+compress=gzip
 for arg in "$@"; do
     case "$arg" in
         --beta) beta=yes ;;
+        --xz) compress=xz ;;
         -v=*) version=${arg#-v=} ;;
         -*)
             echo "unknown argument: $arg" >&2
@@ -133,7 +136,15 @@ for f in update_blocklist.sh autoban-scheduler.sh autoban-counter.sh; do
 done
 # shellcheck disable=SC2086
 run_tar $tar_opts --exclude='.DS_Store' --exclude='._*' \
-    -C "$app" -czf "$stage/package.tgz" .
+    -C "$app" -cf "$stage/package.tar" .
+# The name stays package.tgz in both cases, DSM looks for it and detects the format.
+# A dictionary of 16 MiB needs about 17 MiB of memory for unpacking.
+if [ "$compress" = xz ]; then
+    xz --lzma2=preset=6e,dict=16MiB -c "$stage/package.tar" > "$stage/package.tgz"
+else
+    gzip -c "$stage/package.tar" > "$stage/package.tgz"
+fi
+rm -f "$stage/package.tar"
 (
     cd "$stage"
     # shellcheck disable=SC2086

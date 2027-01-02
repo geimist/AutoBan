@@ -44,9 +44,10 @@ spk/build_spk.sh <version> --dsm7                   # default without a switch
 SKIP_BINARIES=1 spk/build_spk.sh <version> --dsm6   # reuse binaries from the previous run
 spk/build_spk_srm.sh <version>
 # --beta (both build scripts) sets beta="yes" in the packed INFO
+# package.tgz is xz for DSM (--gzip goes back) and gzip for SRM (--xz is untested on a router)
 ```
 
-The build needs Go, `zig` (cross-compiles the helper) and `rsvg-convert` or ImageMagick; `fakeroot` is optional.
+The build needs Go, `zig` (cross-compiles the helper), `xz` and `rsvg-convert` or ImageMagick; `fakeroot` is optional.
 
 `build_binaries_srm.sh` builds `ab-api` for ARM only. Pack a DSM package with `SKIP_BINARIES=1` only after a run of `build_binaries.sh`.
 

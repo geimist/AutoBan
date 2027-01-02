@@ -2,7 +2,7 @@
 # Packt AutoBan_DSM6_<version>.spk bzw. AutoBan_DSM7_<version>.spk
 #
 # Aufruf:
-#   ./build_spk.sh [version] [--dsm6|--dsm7] [--beta]
+#   ./build_spk.sh [version] [--dsm6|--dsm7] [--beta] [--gzip]
 #   ./build_spk.sh --dsm6 1.2.2
 #   ./build_spk.sh -v=1.2.2 --dsm7
 #
@@ -18,6 +18,7 @@
 #
 # --beta sets beta="yes" in the packed INFO, otherwise it is always "no".
 # Beta builds ask at the top of the UI whether AutoBan works.
+# --gzip compresses package.tgz with gzip instead of xz (about 40 % larger, in case a device refuses xz).
 #
 # Dieselbe Vorlage spk/PKG/ wird verwendet. Nur INFO wird in der Stage angepasst.
 # Binaries und package.tgz entstehen einmal; für beide DSM-Pakete das Skript
@@ -29,14 +30,16 @@ repo=$(cd "$root/.." && pwd)
 version=""
 dsm=7
 beta=no
+compress=xz
 for arg in "$@"; do
     case "$arg" in
         --dsm6) dsm=6 ;;
         --dsm7) dsm=7 ;;
         --beta) beta=yes ;;
+        --gzip) compress=gzip ;;
         -v=*) version=${arg#-v=} ;;
         -h|--help)
-            sed -n '2,24p' "$0"
+            sed -n '2,25p' "$0"
             exit 0
             ;;
         -*)
@@ -53,6 +56,10 @@ for arg in "$@"; do
     esac
 done
 [ -n "$version" ] || version=1.0.0
+if [ "$compress" = xz ] && ! command -v xz >/dev/null 2>&1; then
+    echo "xz not found, install it or use --gzip" >&2
+    exit 1
+fi
 
 if [ "$dsm" = 6 ]; then
     os_min_ver="6.0-7321"
@@ -118,7 +125,15 @@ run_tar() {
 }
 # shellcheck disable=SC2086
 run_tar $tar_opts --exclude='.DS_Store' --exclude='._*' \
-    -C "$root/APP" -czf "$stage/package.tgz" .
+    -C "$root/APP" -cf "$stage/package.tar" .
+# The name stays package.tgz in both cases, DSM looks for it and detects the format.
+# A dictionary of 16 MiB needs about 17 MiB of memory for unpacking.
+if [ "$compress" = xz ]; then
+    xz --lzma2=preset=6e,dict=16MiB -c "$stage/package.tar" > "$stage/package.tgz"
+else
+    gzip -c "$stage/package.tar" > "$stage/package.tgz"
+fi
+rm -f "$stage/package.tar"
 (
     cd "$stage"
     # shellcheck disable=SC2086
