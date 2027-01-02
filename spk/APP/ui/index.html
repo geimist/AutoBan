@@ -368,7 +368,11 @@
         <h2 data-i18n="lang_section_log">Protokoll</h2>
         <div class="actions">
           <button type="button" id="showlog" data-i18n="lang_buttonlog">Protokoll anzeigen</button>
-          <button type="button" id="clearlog" class="ghost" data-i18n="lang_buttonlogclear">Protokoll leeren</button>
+          <button type="button" id="clearlog" class="ghost" data-i18n="lang_buttonlogclear" data-i18n-title="lang_help_logclear">Protokolle leeren</button>
+          <div id="log-filter" class="segments" role="group" data-i18n-label="lang_section_log" hidden>
+            <button type="button" data-problems="0" data-i18n="lang_log_all" aria-pressed="true">Alle</button>
+            <button type="button" data-problems="1" aria-pressed="false">Warnungen und Fehler</button>
+          </div>
         </div>
         <pre id="log" hidden></pre>
       </section>

@@ -262,8 +262,7 @@ Weiter zu Schritt 3 geht es erst, wenn alle Notfalltests für den Helper bestand
 3. **Zulassungsliste:** Wofür steht `Type=1`?
 4. **QuickConnect:** Für DSM selbst gilt die Ausnahme laut Vorlage (DSM 7) auch beim Relay-Server. Welche Absenderadresse nginx bei anderen Zielen sieht, ist offen.
 5. **Vorgeschalteter Proxy im LAN:** Ist er in DSM nicht als vertrauenswürdig eingetragen, wirken alle Besucher lokal und der Schutz greift nicht. Lässt sich das erkennen?
-6. **Einfacher Reset:** Setzt er `autoblock_attempts` wirklich auf `0`? Auf einem Testgerät prüfen.
-7. **Log-Menge:** Jede Abweisung schreibt eine Zeile. Reicht die Rotation von DSM bei einem Ansturm?
+6. **Log-Menge:** Jede Abweisung schreibt eine Zeile. Reicht die Rotation von DSM bei einem Ansturm?
 
 ## Notfalltests
 
@@ -276,7 +275,6 @@ Jeder Test auf DSM 6 und DSM 7. **Bestanden heißt: Die DSM-Oberfläche ist dana
 | 3 | Eigene Adresse in DSM entsperren oder zulassen | Webseiten spätestens nach etwa einer Minute erreichbar |
 | 3a | Eigene Adresse liegt in einem zugelassenen Netz oder Bereich und steht auf der Liste | Webseiten bleiben erreichbar |
 | 4 | Automatische Blockierung ausschalten | Regeln spätestens nach etwa einer Minute weg |
-| 5 | Einfacher Reset am Gerät | Zugang frei, Regeln bleiben weg |
 | 6 | Liste in `/run` absichtlich beschädigen, dann Neustart | nginx startet normal |
 | 7 | Stromausfall mitten in `nginx-apply` | nginx startet normal |
 | 8 | Neustart während der Bestätigungsfrist | Funktion ist aus |
@@ -316,7 +314,7 @@ Jeder Test auf DSM 6 und DSM 7. **Bestanden heißt: Die DSM-Oberfläche ist dana
 - **Gerätetests, DSM 7.2.2 mit 1.2.5.28 (01.01.2027):** `nginx_guard_test.sh` 31 von 31, `hit_device_test.sh` 12 von 12, `guard_device_test.sh` 14 von 14 bestanden.
 - **DSM antwortet beim Selbsttest nicht (Live-NAS, DSM 7.4.1 mit 1.2.5.15, 01.01.2027):** Die Regeln waren in Ordnung (lokal 200, gesperrt 403), nur die DSM-Oberfläche antwortete rund 15 s nicht. Der Schutz ging dauerhaft aus. Seit 1.2.5.30 ist das bei Regeln, die schon liefen, nur eine Pause (`dsm_no_answer`). Direkt nach neuen Regeln heißt es `dsm_silent`, und der Wächter schaltet erst nach drei Fehlversuchen ohne Erfolg dazwischen aus.
 - **Gerätetests, DSM 7.2.2 mit 1.2.5.30 (02.01.2027):** `nginx_guard_test.sh` 36 von 36 (mit den neuen Schritten dafür), `guard_device_test.sh` 14 von 14 bestanden.
-- Offen: Reset (Nr. 5).
+- Nr. 5 (einfacher Reset am Gerät) am 02.01.2027 gestrichen: Der DSM-Port und lokale Netze bleiben in jedem Fall frei. Ob der Reset die automatische Blockierung ausschaltet, ist nicht geprüft.
 
 ## Notausgang für Nutzer
 

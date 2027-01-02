@@ -1542,29 +1542,61 @@ document.getElementById("news-show").addEventListener("click", () => {
   openTab("protect");
 });
 
-function setLogVisible(visible) {
+/* Log, put together by ab-api from the runs, the website protection and the counter. */
+let logEntries = [];
+let logProblems = false;
+
+function renderLog() {
   const log = document.getElementById("log");
+  const problems = logEntries.filter((e) => e.level === "WARN" || e.level === "ERROR");
+  for (const btn of document.querySelectorAll("#log-filter button")) {
+    const only = btn.dataset.problems === "1";
+    btn.setAttribute("aria-pressed", String(only === logProblems));
+    if (only) btn.textContent = t("lang_log_problems").replace("{count}", problems.length);
+  }
+  const shown = logProblems ? problems : logEntries;
+  log.replaceChildren(...shown.map((e) => {
+    const line = document.createElement("span");
+    line.className = e.level.toLowerCase();
+    line.textContent = `${e.time} ${e.level} ${e.text}\n`;
+    return line;
+  }));
+  if (!shown.length) log.textContent = t(logEntries.length ? "lang_log_no_problems" : "lang_log_empty");
+  log.scrollTop = log.scrollHeight;
+}
+
+function setLogVisible(visible) {
   const btn = document.getElementById("showlog");
-  log.hidden = !visible;
+  document.getElementById("log").hidden = !visible;
+  document.getElementById("log-filter").hidden = !visible;
   btn.dataset.i18n = visible ? "lang_buttonloghide" : "lang_buttonlog";
   btn.textContent = t(btn.dataset.i18n);
+  if (visible) renderLog();
 }
 
 document.getElementById("showlog").addEventListener("click", async () => {
-  const log = document.getElementById("log");
-  if (!log.hidden) {
+  if (!document.getElementById("log").hidden) {
     setLogVisible(false);
     return;
   }
-  const data = await api("log");
-  log.textContent = data.text || t("lang_log_empty");
+  logEntries = (await api("log")).entries;
   setLogVisible(true);
 });
 
+document.getElementById("log-filter").addEventListener("click", (e) => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  logProblems = btn.dataset.problems === "1";
+  renderLog();
+});
+
 document.getElementById("clearlog").addEventListener("click", async () => {
-  await api("log", { method: "POST" });
-  const log = document.getElementById("log");
-  log.textContent = t("lang_log_empty");
+  try {
+    await api("log", { method: "POST" });
+  } catch (err) {
+    alert(err.message);
+  }
+  logEntries = (await api("log")).entries;
   setLogVisible(true);
 });
 

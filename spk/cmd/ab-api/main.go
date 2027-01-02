@@ -485,27 +485,6 @@ func (s *server) handleStatus(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, out)
 }
 
-func (s *server) handleLog(w http.ResponseWriter, r *http.Request) {
-	path := filepath.Join(s.varDir, "log", "autoban.log")
-	if r.Method == http.MethodPost {
-		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
-			writeErr(w, err)
-			return
-		}
-		if err := os.WriteFile(path, nil, 0o644); err != nil {
-			writeErr(w, err)
-			return
-		}
-		writeJSON(w, http.StatusOK, map[string]bool{"ok": true})
-		return
-	}
-	b, err := os.ReadFile(path)
-	if err != nil {
-		b = nil
-	}
-	writeJSON(w, http.StatusOK, map[string]string{"text": string(b)})
-}
-
 func (s *server) handleBackups(w http.ResponseWriter, r *http.Request) {
 	slots, err := backup.List(s.backup)
 	if err != nil {

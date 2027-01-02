@@ -73,6 +73,7 @@ force_off=0     # app.db could not be written, do not turn it on again
 last=""         # last logged result
 wait_s=$INTERVAL
 
+# The UI shows these lines as readable text, see guardLog in cmd/ab-api/log.go.
 log() {
     printf '%s %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*"
 }
@@ -206,9 +207,6 @@ COMMIT;" >/dev/null
     else
         log "turned off ($2)"
     fi
-    # also in the log that the UI shows
-    printf '%s WARN website protection turned off (%s), see guard.log in the support data\n' \
-        "$(date '+%Y-%m-%d %H:%M:%S')" "$2" >> "${PKG_VAR}/log/autoban.log"
     fails=0
     silent=0
     kept=0

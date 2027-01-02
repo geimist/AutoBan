@@ -61,6 +61,10 @@ The chart on the **Overview** tab shows the total number of blocked addresses, t
 
 ![The System tab with runs, backups, help and log](/img/system-en.png)
 
+## Log {#log}
+
+The log on the **System** tab shows runs, pauses of the website protection and problems of the counter. **Warnings and errors** hides everything else, so you can quickly see whether something went wrong. You do not need to clear the logs, AutoBan trims them by itself.
+
 ## Protecting websites {#web-protection}
 
 Only on NAS devices with DSM 6 and 7: On the **Website protection** tab, you can also apply the block list to your websites and to containers behind the reverse proxy. **Connection attempts from blocked addresses** can count how often blocked addresses try to reach you. Both are off by default. [How it works](/guide/web-protection)

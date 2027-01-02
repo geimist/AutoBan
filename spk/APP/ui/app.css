@@ -427,7 +427,8 @@ input:not([type="checkbox"]):not([type="range"]), select, textarea {
 .multi-menu label.off { color: var(--muted); opacity: 0.6; cursor: default; }
 details { border-top: 1px solid var(--line); padding-top: 10px; }
 summary { cursor: pointer; font-weight: 600; color: var(--navy); margin-bottom: 10px; }
-.actions { display: flex; gap: 8px; align-items: center; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+#log-filter { margin-left: auto; }
 button {
   border: 0;
   background: var(--navy);
@@ -582,6 +583,8 @@ th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line
   border-radius: 8px;
   font: 12px/1.4 ui-monospace, monospace;
 }
+#log .warn { color: #fbbf24; }
+#log .error { color: #f87171; }
 .empty { color: var(--muted); }
 /* Little room: only the tabs stay. */
 @media (max-width: 520px), (max-height: 560px) {

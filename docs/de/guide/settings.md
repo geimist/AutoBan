@@ -61,6 +61,10 @@ Das Diagramm in der **Übersicht** zeigt für jeden Tag die Gesamtzahl der gespe
 
 ![Der Reiter System mit Läufen, Sicherungen, Hilfe und Protokoll](/img/system-de.png)
 
+## Protokoll {#log}
+
+Das Protokoll im Reiter **System** zeigt Läufe, Pausen des Webseiten-Schutzes und Probleme des Zählers. Mit **Warnungen und Fehler** blendest du alles andere aus. So siehst du schnell, ob es einen Aussetzer gab. Leeren musst du die Protokolle nicht, AutoBan kürzt sie von selbst.
+
 ## Webseiten schützen {#web-protection}
 
 Nur auf NAS mit DSM 6 und 7: Im Reiter **Webseiten-Schutz** wendest du die Blockliste auch auf deine Webseiten und Container hinter dem Reverse Proxy an. **Zugriffsversuche gesperrter Adressen** zählt auf Wunsch mit, wie oft gesperrte Adressen es bei dir versuchen. Beides ist standardmäßig aus. [So funktioniert es](/de/guide/web-protection)

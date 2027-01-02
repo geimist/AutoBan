@@ -77,7 +77,6 @@ done
 setup on "0 ok" "3 autoblock_off" "3 autoblock_off" "0 ok"; go 4; t "auto block off and on again" "on - checks=4 removes=0 notified=0 rules=1"
 setup on "3 dsm_silent" "0 ok";            go 3; t "DSM silent once after new rules: goes on" "on - checks=3 removes=0 notified=0 rules=1"
 setup on "3 dsm_silent" "3 dsm_no_answer" "3 dsm_silent" "3 dsm_no_answer" "3 dsm_silent"; go 7; t "DSM silent again and again: off" "off self_test_failed checks=5 removes=0 notified=1 rules=0"
-grep -q "WARN website protection turned off (self_test_failed)" "$T/var/log/autoban.log" && echo "ok    reason in the log of the UI" || { echo "FAIL  reason is missing in autoban.log"; fail=$((fail + 1)); }
 for r in too_many_rules list_rejected self_test_failed trial_wrong_answer no_nginx_hook; do
     setup on "3 $r";                       go 5; t "off at once: $r" "off $r checks=1 removes=0 notified=1 rules=0"
 done
